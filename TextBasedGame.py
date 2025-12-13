@@ -1,8 +1,5 @@
 # Dhandeaka Harris-Kearse
-import os, time
-
-
-# TODO: As a stretch goal, implement ASCII graphics if there's time
+import time
 
 # GAME SETUP
 def show_story():
@@ -42,7 +39,8 @@ def main():
         room_item = rooms[current_room]["item"]
         if room_item is not None and room_item not in inventory:
             print(f"Something catches your eye - {article(room_item)} {room_item} lies here.")
-
+# Gameplay Loop
+    #OUTER LOOP: Replay
     play_again = "yes"
     while play_again == "yes":
         show_story()
@@ -86,7 +84,7 @@ def main():
         inventory = []
 
         game_over = False
-
+        #INNER LOOP: Game session
         while not game_over:
             show_status()
             show_room_item()
@@ -98,7 +96,6 @@ def main():
                 if direction in rooms[current_room]:
                     next_room = rooms[current_room][direction]
                     current_room = next_room
-                    # TODO: Animate sprite movement between rooms
                 else:
                     print("You cannot go that way.")
                     time.sleep(1.0)
@@ -140,8 +137,6 @@ def main():
             # CHECK WIN CONDITION: all items + in Conservatory
             if not game_over and current_room == "Conservatory":
                 if all(item in inventory for item in required_items):
-                    # clear_screen()
-                    # draw_world(current_room)
                     print("With all six conjure items, you perform the ritual!")
                     print("BÊTE NOIRE SHRIEKS AS IT IS BANISHED!")
                     print("You have saved the mansion.")
